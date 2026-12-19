@@ -1,67 +1,37 @@
-{{- with .cxt}} {{/* Apply proper context from dict */}}
-{{- if (and .Params.cover.image (not $.isHidden)) }}
-<figure class="entry-cover">
-    {{- $loading := cond $.IsSingle "eager" "lazy" }}
-    {{- $addLink := (and site.Params.cover.linkFullImages $.IsSingle) }}
-    {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) }}
-    {{- $alt := (.Params.cover.alt | default .Params.cover.caption | plainify) }}
-    {{- $responsiveImages := (.Params.cover.responsiveImages | default site.Params.cover.responsiveImages) | default true }}
-
-    {{- $pageBundleCover := (.Resources.ByType "image").GetMatch (printf "*%s*" (.Params.cover.image)) }}
-    {{- /* Override: resource names have no leading slash, so the theme's glob never
-           matched "/images/..." covers and every article shipped the original file. */}}
-    {{- $globalResourcesCover := resources.Get (strings.TrimPrefix "/" .Params.cover.image) }}
-    {{- $cover := (or $pageBundleCover $globalResourcesCover)}}
-    {{- /* We are not using the .Param.cover.relative to decide the location of image */}}
-    {{- /* If we have the image in pageBundle or globalResources we can process the image */}}
-
-    {{- $sizes := (slice "360" "480" "720" "1080" "1500") }}
-    {{- $processableFormats := (slice "jpg" "jpeg" "png" "tif" "bmp" "gif") -}}
-    {{- if hugo.IsExtended -}}
-        {{- $processableFormats = $processableFormats | append "webp" -}}
-    {{- end -}}
-
-    {{- $imgdl := (.Params.cover.image) | absURL }}
-    {{- if $cover -}}
-        {{- $imgdl = $cover.Permalink }}
-    {{- end -}}
-
-    {{- if $addLink }}
-        <a href="{{ $imgdl }}" target="_blank" rel="noopener noreferrer">
+{{- with .cxt }}
+{{- if and .Params.cover.image (not $.isHidden) }}
+  {{- $src := .Params.cover.image }}
+  {{- $alt := or .Params.cover.alt .Params.cover.caption "" | plainify }}
+  {{- $link := and site.Params.cover.linkFullImages $.IsSingle }}
+  {{- $path := strings.TrimPrefix "/" $src }}
+  {{- $cover := or (.Resources.Get $path) (resources.Get $path) }}
+  {{- with $cover }}{{ $src = .RelPermalink }}{{ end }}
+  {{- $responsive := .Param "cover.responsiveImages" | default true }}
+  <figure class="entry-cover">
+    {{- if $link }}
+    <a href="{{ $src }}" target="_blank" rel="noopener noreferrer" aria-label="查看原图：{{ or $alt .Title }}">
     {{- end }}
-
-    {{- if $cover -}}
-        {{/* i.e it is present in page bundle */}}
-        {{- if (and (in $processableFormats $cover.MediaType.SubType) ($responsiveImages) (eq $prod true)) }}
-            <img loading="{{$loading}}"
-                srcset='{{- range $size := $sizes -}}
-                            {{- if (ge $cover.Width $size) }}
-                                {{- printf "%s %s" (($cover.Resize (printf "%sx" $size)).Permalink) (printf "%sw," $size) }}
-                            {{- end }}
-                        {{- end }}
-                        {{- printf "%s %dw" ($cover.Permalink) ($cover.Width) }}'
-                src="{{ $cover.Permalink }}"
-                sizes="(min-width: 768px) 720px, 100vw"
-                width="{{ $cover.Width }}" height="{{ $cover.Height }}"
-                alt="{{ $alt }}">
-        {{- else }}{{/* Unprocessable image or responsive images disabled */}}
-            <img loading="{{ $loading }}" src="{{ $imgdl }}" alt="{{ $alt }}">
-        {{- end }}
+    {{- if and $responsive $cover (in (slice "jpeg" "png" "webp") $cover.MediaType.SubType) }}
+      {{- $set := slice }}
+      {{- $fallback := $cover }}
+      {{- /* Match the article column at 1x and 2x without upscaling. */}}
+      {{- range slice 380 760 1140 1520 }}
+        {{- $w := math.Min . $cover.Width | int }}
+        {{- $image := $cover.Resize (printf "%dx webp q78" $w) }}
+        {{- $set = $set | append (printf "%s %dw" $image.RelPermalink $w) }}
+        {{- if le $w 760 }}{{ $fallback = $image }}{{ end }}
+        {{- if eq $w $cover.Width }}{{ break }}{{ end }}
+      {{- end }}
+    <img src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $set ", " }}"
+      sizes="(max-width: 808px) calc(100vw - 40px), 760px"
+      width="{{ $cover.Width }}" height="{{ $cover.Height }}" alt="{{ $alt }}" decoding="async">
     {{- else }}
-        {{- /* For absolute urls and external links, no img processing here */}}
-        <img loading="{{ $loading }}" src="{{ $imgdl }}" alt="{{ $alt }}">
+    <img src="{{ $src }}" alt="{{ $alt }}" decoding="async">
     {{- end }}
-
-    {{- if $addLink }}
-        </a>
-    {{- end -}}
-
-    {{- /*  Display Caption  */}}
+    {{- if $link }}</a>{{ end }}
     {{- if $.IsSingle }}
-        {{ with .Params.cover.caption -}}
-            <figcaption>{{ . | markdownify }}</figcaption>
-        {{- end }}
+      {{- with .Params.cover.caption }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
     {{- end }}
-</figure>
-{{- end }}{{/* End image */}}
-{{- end -}}{{/* End context */ -}}
+  </figure>
+{{- end }}
+{{- end }}

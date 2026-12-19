@@ -1,5 +1,6 @@
-baseURL = 'https://fancive.github.io/'
+baseURL = 'https://fancivez.com/'
 languageCode = "zh-cn"
+hasCJKLanguage = true
 defaultContentLanguage = "zh-cn"
 defaultContentLanguageInSubdir = false
 title = 'fancive 的技术博客'
@@ -52,7 +53,6 @@ weight = 25
 [params]
 author = "fancive"
 description = "专注 Go 语言、AI Agent 工程与系统可观测性（AIOps），记录真实的工程决策与踩坑过程。"
-env = "production"
 defaultTheme = "auto"
 DateFormat = "2006年1月2日"
 ShowReadingTime = true
@@ -68,6 +68,16 @@ mainSections = ["posts"]
 featuredPost = "/posts/rewrite-cli-for-ai-agents"
 # 首页社交分享卡的兜底图（文章会优先用自己的 cover）。
 images = ["/images/og-default.jpg"]
+
+  [params.assets]
+  favicon = "/images/favicon.ico"
+  apple_touch_icon = "/images/apple-touch-icon.png"
+  safari_pinned_tab = "/images/globe.svg"
+  theme_color = "#2c2548"
+
+  [params.schema]
+  publisherType = "Person"
+  sameAs = ["https://github.com/fancive"]
 
   [params.homeInfoParams]
   Title = "工程实践，持续探索。"
@@ -90,14 +100,16 @@ images = ["/images/og-default.jpg"]
   appendFilePath = true
 
   [params.fuseOpts]
-  isCaseSensitive = false
-  shouldSort = true
-  location = 0
-  distance = 1000
-  threshold = 0.4
-  minMatchCharLength = 1
+  threshold = 0.25
   limit = 10
-  keys = ["title", "permalink", "summary", "content"]
+  keys = [
+    { name = "title", weight = 4 },
+    { name = "tags", weight = 3 },
+    { name = "categories", weight = 2 },
+    { name = "summary", weight = 2 },
+    { name = "permalink", weight = 1 },
+    { name = "content", weight = 1 }
+  ]
 
   [params.cover]
   linkFullImages = true
@@ -110,7 +122,7 @@ home = ["HTML", "RSS", "JSON"]
     codeFences = true
     guessSyntax = true
     lineNos = false
-    style = "monokai"
+    noClasses = false
   [markup.goldmark.renderer]
     unsafe = true
 
@@ -123,6 +135,7 @@ home = ["HTML", "RSS", "JSON"]
   [[module.mounts]]
   source = "static"
   target = "static"
+  files = ["! **/.DS_Store", "! images/README.md", "! **/.gitkeep"]
   [[module.mounts]]
   source = "static/images"
   target = "assets/images"

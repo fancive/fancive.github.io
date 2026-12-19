@@ -3,16 +3,16 @@ name: Deploy Hugo site to Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
-# 只保留一个并发部署，新 push 取消进行中的旧构建
+# PR 检查各自独立，不取消主分支部署。
 concurrency:
-  group: pages
+  group: pages-${{ github.event.pull_request.number || 'deploy' }}
   cancel-in-progress: true
 
 defaults:
@@ -21,34 +21,53 @@ defaults:
 
 jobs:
   build:
+    permissions:
+      contents: read
+      pages: read
     runs-on: ubuntu-latest
     env:
       # 钉到本地同款版本，必须 >= PaperMod 要求的 0.146
       HUGO_VERSION: 0.160.1
+      HUGO_SHA256: af42b77fdf0cd7f20819706d6bef36a23014ddb73c2a9bedc37a7f7b675dbf1a
     steps:
       - name: Install Hugo CLI
         run: |
-          wget -O ${{ runner.temp }}/hugo.deb \
-            https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
-          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
+          wget -O "$RUNNER_TEMP/hugo.deb" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          echo "$HUGO_SHA256  $RUNNER_TEMP/hugo.deb" | sha256sum --check
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          persist-credentials: false
           submodules: recursive
           fetch-depth: 0   # enableGitInfo 需要完整历史拿 lastmod
+      - name: Test site checker
+        run: python3 -B -m unittest discover -s scripts -p 'test_*.py'
       - name: Setup Pages
+        if: github.event_name != 'pull_request'
         id: pages
         uses: actions/configure-pages@v5
       - name: Build with Hugo
         env:
           HUGO_ENVIRONMENT: production
-        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+          PAGES_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          args=()
+          if [[ -n "$PAGES_URL" ]]; then args+=(--baseURL "$PAGES_URL/"); fi
+          hugo --gc --minify --panicOnWarning "${args[@]}"
+          python3 scripts/check_site.py public
       - name: Upload artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
 
   deploy:
+    if: github.event_name != 'pull_request'
+    permissions:
+      pages: write
+      id-token: write
     needs: build
     runs-on: ubuntu-latest
     environment:

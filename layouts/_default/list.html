@@ -82,7 +82,7 @@
 
 {{- if .IsHome }}
 <div class="feed-heading">
-  <h2>{{ if eq $paginator.PageNumber 1 }}最近文章{{ else }}文章{{ end }}</h2>
+  {{ if eq $paginator.PageNumber 1 }}<h2>最近文章</h2>{{ else }}<h1>文章 · 第 {{ $paginator.PageNumber }} 页</h1>{{ end }}
   <span>{{ len $pages }} 篇记录</span>
 </div>
 {{- end }}

@@ -1,0 +1,17 @@
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+</header>
+<div id="searchbox" role="search" hidden>
+  <input id="searchInput" type="search" autocomplete="off" maxlength="80"
+    aria-label="搜索标题、主题、标签和正文" placeholder="{{ .Params.placeholder }}" autofocus>
+  <p id="searchStatus" role="status">正在加载搜索索引…</p>
+  <ul id="searchResults" aria-label="搜索结果"></ul>
+</div>
+<nav class="home-topics" aria-label="其他查找方式">
+  <span class="home-topics-label">也可以浏览</span>
+  {{- range slice "/categories" "/tags" "/archives" }}
+    {{- with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+  {{- end }}
+</nav>
+{{- end }}

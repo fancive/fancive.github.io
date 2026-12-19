@@ -1,0 +1,33 @@
+{{- $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- if in $posts . }}
+  {{- $newer := $posts.Next . }}
+  {{- $older := $posts.Prev . }}
+  {{- /* Keep adjacent articles in the chronological nav only. */}}
+  {{- with index (.GetTerms "categories") 0 }}
+    {{- $others := complement (slice $ $newer $older) .RegularPages }}
+    {{- with $others }}
+    <section class="related-posts" aria-labelledby="related-title">
+      <h2 id="related-title">同主题阅读</h2>
+      <ul>
+        {{- range first 3 . }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  {{- end }}
+  {{- if or $newer $older }}
+  <nav class="paginav" aria-label="按发布时间阅读">
+    {{- with $newer }}
+    <a class="prev" href="{{ .RelPermalink }}">
+      <span class="title">« 较新一篇</span><br><span>{{ .Title }}</span>
+    </a>
+    {{- end }}
+    {{- with $older }}
+    <a class="next" href="{{ .RelPermalink }}">
+      <span class="title">较早一篇 »</span><br><span>{{ .Title }}</span>
+    </a>
+    {{- end }}
+  </nav>
+  {{- end }}
+{{- end }}

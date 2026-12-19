@@ -4,6 +4,8 @@ date: "2019-02-28"
 aliases: ["about-me"]
 ShowToc: false
 hideMeta: true
+hiddenInRss: true
+summary: "fancive 的技术方向、博客主题和联系方式。"
 ShowBreadCrumbs: false
 ShowPostNavLinks: false
 ---

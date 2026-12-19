@@ -164,7 +164,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible,
 .home-topics a:hover { border-color: var(--topic-ink); text-decoration: underline; text-underline-offset: 4px; }
 
 .featured-heading, .feed-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
-.featured-heading h2, .feed-heading h2 { font-size: 18px; font-weight: 650; }
+.featured-heading h2, .feed-heading h1, .feed-heading h2 { font-size: 18px; font-weight: 650; }
 .featured-heading span, .feed-heading span { color: var(--secondary); font-size: 13px; }
 .featured-heading { margin-bottom: 16px; }
 .featured-heading h2 { color: var(--feature); }
@@ -248,25 +248,34 @@ body:not(.list) .entry-cover img { width: 100%; height: auto; aspect-ratio: auto
 .post-content h2 { font-size: 28px; line-height: 1.5; margin: 44px 0 22px; }
 .post-content h3 { font-size: 22px; line-height: 1.6; margin-top: 30px; }
 .post-content h4 { font-size: 18px; }
-.post-content a { color: var(--accent); box-shadow: 0 1px 0 var(--border); }
-.post-content a:hover { box-shadow: 0 1px 0 var(--accent); }
+.post-content a { color: var(--accent); box-shadow: none; }
+.post-content a:not(.image-link, .anchor) { text-decoration: underline; text-underline-offset: 4px; }
+.post-content a:hover { text-decoration-thickness: 2px; }
 .post-content blockquote { border-color: var(--teal); color: var(--content); background: var(--teal-soft); padding: 14px 20px; border-radius: 0 8px 8px 0; }
 /* The theme's paragraph gap otherwise doubles the bottom padding. */
 .post-content blockquote > :last-child { margin-bottom: 0; }
 .post-content hr { height: 1px; margin: 36px 0; }
 .post-content img { max-width: 100%; height: auto; }
-.post-content .image-link { box-shadow: none; }
-.post-content table { font-size: 15px; }
+.post-content table { font-size: 15px; word-break: normal; }
 .post-content table th, .post-content table:not(.highlighttable, .highlight table) td { padding: 12px 14px; }
 
 pre, code, kbd, samp { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
 .post-content code { font-size: 0.88em; margin: 0 2px; padding: 2px 5px; }
 /* A fixed block size avoids shrinking code twice through nested em units. */
-.post-content pre { font-size: 14px; line-height: 1.75; }
-.post-content pre code { font-size: inherit; line-height: inherit; padding: 20px; word-break: normal; overflow-wrap: normal; }
+/* Hugo sets tabindex on pre, so it must also own horizontal scrolling. */
+.post-content pre { font-size: 14px; line-height: 1.75; overflow-x: auto; border-radius: var(--radius); }
+.post-content table:focus-visible, .post-content pre:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.chroma :is(.c, .ch, .cm, .c1, .cs, .cp, .cpf) { color: #a6aec9; font-style: normal; }
+.highlight pre.chroma .line .cl { padding: 0; }
+.post-content pre code { min-width: max-content; overflow: visible; font-size: inherit; line-height: inherit; padding: 20px; word-break: normal; overflow-wrap: normal; }
 .post-content ul pre { margin-inline-start: 0; }
 /* Painted over the child <pre>, so the edge shows without changing layout. */
 .post-content .highlight:not(table) { outline: 1px solid var(--code-block-border); outline-offset: -1px; }
+.highlight:focus-within .copy-code, pre:focus-within .copy-code { display: block; }
+@media (hover: none) {
+    .highlight .copy-code { display: block; }
+    .post-content .highlight pre.chroma code { padding-top: 38px; }
+}
 .copy-code { top: 7px; right: 7px; font-size: 12px; line-height: 24px; }
 .toc { padding: 12px 16px; border-color: var(--border); background: var(--accent-soft); border-radius: 8px; font-size: 14px; }
 .toc summary { padding: 4px 0; }
@@ -274,13 +283,34 @@ pre, code, kbd, samp { font-family: "SFMono-Regular", Consolas, "Liberation Mono
 .toc .inner { margin: 12px 0 0; padding: 0 4px; line-height: 1.9; }
 .toc .inner a:hover { color: var(--accent); }
 .post-tags a { padding: 0 12px; font-size: 13px; border-radius: 5px; }
+.related-posts { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--border); }
+.related-posts h2 { font-size: 18px; margin-bottom: 12px; }
+.related-posts ul { list-style: none; }
+.related-posts a { display: inline-block; padding: 6px 0; color: var(--accent); font-size: 16px; }
+.related-posts a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.post-meta span { white-space: nowrap; }
+.post-title, .entry-header h2 { text-wrap: balance; }
 .paginav { margin-top: 32px; }
 .paginav a { padding: 16px; }
 .footer { color: var(--secondary); border-top: 1px solid var(--border); font-size: 12px; }
 .main #searchInput { padding: 14px 16px; font-size: 17px; font-weight: 400; background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; }
-#searchResults li { padding: 18px 4px; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: transparent; }
-#searchResults li:active, #searchResults .focus { transform: none; }
+#searchInput:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#searchStatus, #searchResults small { color: var(--secondary); font-size: 14px; }
+#searchStatus { margin: 16px 0; }
+#searchResults { margin-bottom: 30px; }
+#searchResults li { padding: 18px 0; margin: 0; border-bottom: 1px solid var(--border); border-radius: 0; font-weight: 400; }
+#searchResults li:active { transform: none; }
+#searchResults a { position: static; display: block; height: auto; font-size: 19px; font-weight: 650; }
+#searchResults a:hover { color: var(--accent); }
 #searchResults a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+#searchResults mark { background: var(--feature-soft); color: var(--feature); padding: 0 2px; border-radius: 3px; }
+#searchResults p { margin: 8px 0; color: var(--content); font-size: 15px; line-height: 1.8; overflow-wrap: break-word; }
+
+.missing-page { margin: 6vh auto; max-width: 34em; }
+.missing-page p:first-child { color: var(--accent); font-size: 24px; font-weight: 650; }
+.missing-page h1 { margin: 12px 0 24px; font-family: var(--display-font); }
+.missing-page p { color: var(--secondary); line-height: 1.9; }
+.missing-page nav { margin-top: 28px; }
 
 /* Bright diagram thumbnails glare on the dark page; hover restores them. */
 :root[data-theme="dark"] .blog-entry .entry-cover img { filter: brightness(0.86); }
@@ -385,6 +415,11 @@ pre, code, kbd, samp { font-family: "SFMono-Regular", Consolas, "Liberation Mono
     .archive-month { grid-template-columns: minmax(0, 1fr); gap: 2px; }
     .archive-posts { font-size: 15px; }
     .archive-entry { gap: 10px; }
+}
+
+@media (max-width: 380px) {
+    .home-intro + .home-topics { gap: 6px; }
+    .home-intro + .home-topics a { padding-inline: 7px; font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

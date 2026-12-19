@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Hugo static site blog publishing to GitHub Pages at https://fancive.github.io/. The site uses the [PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme and publishes Chinese content focused on three lines: Go backend engineering, AIOps/observability, and AI Agent engineering.
+This is a Hugo static site blog publishing to GitHub Pages at https://fancivez.com/. The site uses the [PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme and publishes Chinese content focused on three lines: Go backend engineering, AIOps/observability, and AI Agent engineering.
 
 **Deployment**: GitHub Actions builds and deploys on every push to `main` (`.github/workflows/hugo.yml`). The build output (`public/`, and the legacy `docs/`) is git-ignored and NOT committed — never hand-edit or commit build artifacts.
 
@@ -55,7 +55,7 @@ hugo new contact.md
 ### Publishing Configuration
 - **Output directory**: `public/` (Hugo default; git-ignored)
 - **Deployment**: GitHub Actions (`.github/workflows/hugo.yml`) builds with `hugo --gc --minify` and deploys via `actions/deploy-pages` on push to `main`. GitHub Pages source must be set to "GitHub Actions" (Settings → Pages).
-- **Base URL**: https://fancive.github.io/
+- **Base URL**: https://fancivez.com/
 
 ### Theme Management
 - The site uses a single git submodule for the theme (see `.gitmodules`)
@@ -87,13 +87,13 @@ Posts should include (archetype template provides this structure). Note `cover` 
 ---
 title: Post Title
 date: 2025-01-30T14:07:06+08:00
-lastmod: 2025-01-30T14:07:06+08:00
+slug: post-name
+featured_image: ""
 description: "Brief description for SEO"
 cover:
   image: "/images/covers/post-name.jpg"
   alt: "..."
   caption: "..."
-  # SVG covers must add: responsiveImages: false  (Hugo can't resize SVG)
 categories:
   - Category Name
 tags:
@@ -123,14 +123,15 @@ static/images/
 
 ### Custom Layouts
 - Custom layout overrides can be placed in `layouts/_default/`
-- Currently minimal custom layouts (theme provides defaults)
+- Project overrides cover lists, search, terms, archives, image rendering and article navigation.
 
 ## Workflow Tools
 
 ### Build Script (`build.sh`)
 Local-only helper (deployment is handled by GitHub Actions, not this script):
 - `./build.sh serve` — local preview with drafts (`hugo server -D`)
-- `./build.sh build` — production build check to `public/`
+- `./build.sh build` — production build to `public/`
+- `./build.sh check` — clean temporary build and offline integrity checks with Python 3
 
 ## Important Notes
 

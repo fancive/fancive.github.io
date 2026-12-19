@@ -1,0 +1,15 @@
+{{- if eq .Kind "page" }}
+<script>
+  // Only overflowing tables need a tab stop for horizontal keyboard scrolling.
+  const tables = document.querySelectorAll(".post-content table");
+  if (tables.length && window.ResizeObserver) {
+    const observer = new ResizeObserver(entries => {
+      for (const { target } of entries) {
+        if (target.scrollWidth > target.clientWidth) target.tabIndex = 0;
+        else target.removeAttribute("tabindex");
+      }
+    });
+    tables.forEach(table => observer.observe(table));
+  }
+</script>
+{{- end }}

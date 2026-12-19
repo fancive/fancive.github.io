@@ -1,7 +1,8 @@
 ---
 title: "{{ replace .Name "-" " " | title }}"
 date: {{ .Date }}
-lastmod: {{ .Date }}
+slug: "{{ .Name }}"
+featured_image: ""
 description: ""
 cover:
   image: ""

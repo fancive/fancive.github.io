@@ -1,0 +1,7 @@
+{{- /* PaperMod declares both PNG sizes at the site root. Publish them once. */ -}}
+{{- with $source := resources.Get "images/apple-touch-icon.png" -}}
+  {{- range $size := slice 16 32 -}}
+    {{- $name := printf "favicon-%dx%d.png" $size $size -}}
+    {{- (resources.Copy $name ($source.Resize (printf "%dx" $size))).Publish -}}
+  {{- end -}}
+{{- end -}}

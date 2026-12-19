@@ -2,6 +2,7 @@
 title: "Wheel of Life 2024"
 date: 2025-01-11T16:26:38+08:00
 cover:
+  hiddenInSingle: true
   image: "/images/img/wheel_of_life_2024.jpg"
 description: "2024 年度生命之轮回顾：从事业、学习、健康、家庭等八个维度全面反思这一年的成长与不足。"
 categories:
@@ -15,7 +16,7 @@ draft: false
 
 ## 生命之轮 2024
 
-![wheel_of_life_2024](/images/img/wheel_of_life_2024.jpg)
+![2024 年生命之轮各维度评分](/images/img/wheel_of_life_2024.jpg)
 
 基于对全年12个月的完整回顾分析，我现在重新为生命之轮的八个维度进行评分：
 <!--more-->

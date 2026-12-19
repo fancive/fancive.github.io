@@ -2,6 +2,7 @@
 title: "[Paper Reading] A Survey on Log Research of AIOps: Methods and Trends"
 date: 2023-03-25T13:43:03+08:00
 cover:
+  hiddenInSingle: true
   image: "/images/img/log_4_ops.png"
 description: "AIOps 日志研究综述：系统梳理日志分析的方法、趋势以及在智能运维中的应用。"
 categories:
@@ -72,7 +73,7 @@ The survey identifies several trends in the use of AI for log analysis. One is t
 
 There are still many challenges to be addressed, such as the lack of labelled data, the complexity of log data and the needs of industrial deployment.
 
-![log_4_ops](/images/img/log_4_ops.png)
+![AIOps 日志分析研究综述配图](/images/img/log_4_ops.png)
 
 **some evidence**
 
