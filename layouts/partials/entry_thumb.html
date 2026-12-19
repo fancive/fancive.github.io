@@ -1,6 +1,6 @@
 {{- /* Show a spot illustration when available, otherwise use the post cover. */ -}}
 {{- with partial "entry_art.html" . }}
-  <svg viewBox="0 0 148 104" fill="var(--theme)" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ . }}</svg>
+  <svg viewBox="0 0 148 104" fill="var(--illustration-fill)" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ . }}</svg>
 {{- else }}
   {{- $src := .Params.cover.image }}
   {{- $img := resources.Get (strings.TrimPrefix "/" $src) }}

@@ -73,7 +73,7 @@ images = ["/images/og-default.jpg"]
   favicon = "/images/favicon.ico"
   apple_touch_icon = "/images/apple-touch-icon.png"
   safari_pinned_tab = "/images/globe.svg"
-  theme_color = "#fcfbf8"
+  theme_color = "#fffdf7"
 
   [params.schema]
   publisherType = "Person"
