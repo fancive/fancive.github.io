@@ -1,0 +1,97 @@
+{{- $name := path.Base .Params.cover.image }}
+{{- if eq $name "agentic-wiki.svg" }}
+  <g transform="translate(2 0)">
+    <path d="m16 69 48-24 52 23-49 26z" fill="currentColor"/>
+    <path d="m16 64 48-24 52 23-49 26z"/>
+    <path d="m16 59 48-24 52 23-49 26z"/>
+    <path d="m16 54 48-24 52 23-49 26z"/>
+    <path d="m17 54 15-38q22-2 47 18 18-8 38-2l-1 21q-19-5-49 26-22-20-50-25Z"/>
+    <path d="M79 34 67 79M23 51q22 0 40 18m-34-29q20 0 37 17M34 25q20 3 36 16m-37-9q20 3 36 16M84 48q14-7 24-6M82 55q14-8 20-7" fill="none"/>
+    <path d="m45 70-14 12 2-8-8 1 14-9" class="signal"/>
+    <path d="M101 6q1 13 14 15-13 0-14 15-1-15-15-15 14-2 15-15Z" class="signal"/>
+    <path d="M123 16v14m-7-7h14M12 32v8m-4-4h8"/>
+  </g>
+{{- else if eq $name "cpu-analysis.jpg" }}
+  <g transform="translate(0 4)">
+    {{- range seq 0 8 }}
+    <path transform="translate({{ mul . 5.5 }} {{ mul . 2.8 }})" d="m26 57-9 5m66-48 9-5"/>
+    <path transform="translate({{ mul . 5.5 }} {{ mul . -2.8 }})" d="m17 36 9 5m100 21-8-5"/>
+    {{- end }}
+    <path d="m20 43 53-27 54 27v11L73 82 20 54Z" fill="currentColor"/>
+    <path d="m20 43 53-27 54 27-54 28Z"/>
+    <path d="m36 39 37-19 37 19v7L73 65 36 46Z"/>
+    <path d="m36 39 37-19 37 19-37 19Z" class="signal"/>
+    <path d="m55 37 10 5 8-11 5 15 7-8 6 3" fill="none" stroke="var(--theme)" stroke-width="2.4"/>
+    <path d="M73 71v11" stroke="var(--theme)"/>
+  </g>
+{{- else if eq $name "idp.jpg" }}
+  {{- range $i, $point := slice "15 45" "55 23" "95 1" }}
+  <g transform="translate({{ $point }})">
+    <path d="M0 26 20 16l20 10v12L20 48 0 38Z"/>
+    <path d="M20 36 40 26v12L20 48Z" fill="currentColor"/>
+    <path d="M0 26 20 16l20 10-20 10Z" {{ if eq $i 2 }}class="signal"{{ end }}/>
+    <path d="m6 33 7 4"/>
+    {{ if ne $i 2 }}<path d="m24 20 15-9m-9 0h9l-3 8" fill="none" stroke="var(--signal)" stroke-width="2.5"/>{{ end }}
+  </g>
+  {{- end }}
+{{- else if or (eq $name "wheel_of_life_2024.jpg") (eq $name "reflection.jpg") }}
+  <circle cx="74" cy="51" r="40"/><circle cx="74" cy="51" r="29"/><circle cx="74" cy="51" r="17"/>
+  <path d="M74 11v80M34 51h80M46 23l56 56M46 79l56-56" stroke-dasharray="2 3"/>
+  <path d="m74 18 17 16 21 17-23 15-15 5-24 4 4-24-6-26Z" fill="var(--signal)" fill-opacity=".55" stroke="var(--signal)"/>
+{{- else if eq $name "log_4_ops.png" }}
+  {{- range seq 0 2 }}
+  <g transform="translate({{ mul . 6 }} {{ mul . -6 }})">
+    <rect x="26" y="28" width="86" height="62" rx="3"/>
+    <path d="M36 41h23m5 0h29M36 50h9m6 0h22m4 0h20M36 59h36m5 0h8m-49 9h29m-29 9h9m5 0h15" />
+  </g>
+  {{- end }}
+  <circle cx="97" cy="58" r="20" fill="var(--signal)" fill-opacity=".65"/>
+  <path d="m111 73 18 18" stroke-width="6"/>
+{{- else if eq $name "aiops-challenges.jpg" }}
+  <path d="m25 34 49-23 49 23v37L74 94 25 71Z" fill="none" stroke-dasharray="2 4"/>
+  <path d="m25 34 98 37M25 71l98-37M74 11v83" fill="none"/>
+  <circle cx="25" cy="34" r="8"/><circle cx="123" cy="34" r="8"/>
+  <circle cx="25" cy="71" r="8"/><circle cx="123" cy="71" r="8"/>
+  <circle cx="74" cy="11" r="7"/><circle cx="74" cy="94" r="7"/>
+  <circle cx="74" cy="52" r="20" class="signal"/>
+  <path d="m62 52 8 8 16-16" stroke="var(--theme)" fill="none" stroke-width="3"/>
+{{- else if eq $name "llm-diagnosis.jpg" }}
+  <circle cx="69" cy="51" r="40"/>
+  <circle cx="69" cy="51" r="30" stroke-dasharray="1 4"/>
+  <path d="M12 52h29l9-12 11 30 13-48 9 36 7-6h42" stroke-width="3" fill="none" stroke="var(--signal)"/>
+  <circle cx="112" cy="27" r="6" fill="currentColor"/>
+{{- else if eq $name "harvester.jpg" }}
+  {{- range seq 0 2 }}
+  <g transform="translate(0 {{ mul . 22 }})">
+    <path d="m29 19 22-11h69l-22 11Z"/>
+    <path d="m120 8-22 11v18l22-11Z" fill="currentColor"/>
+    <rect x="29" y="19" width="69" height="18"/>
+    <path d="M40 28h30"/>
+    <circle cx="87" cy="28" r="3" class="signal"/>
+  </g>
+  {{- end }}
+{{- else if eq $name "patterns.jpg" }}
+  <path d="M74 30v20H32v19m42-19v19m0-19h42v19" fill="none"/>
+  <rect x="57" y="9" width="34" height="26" rx="3" class="signal"/>
+  {{- range slice 15 57 99 }}
+  <g transform="translate({{ . }} 65)">
+    <rect x="3" y="4" width="34" height="23" rx="2" fill="currentColor"/>
+    <rect width="34" height="23" rx="2"/>
+    <path d="M7 8h20M7 14h12"/>
+  </g>
+  {{- end }}
+{{- else if eq .File.ContentBaseName "go_string_byte" }}
+  {{- range seq 0 3 }}
+  <g transform="translate({{ add 14 (mul . 29) }} 0)">
+    <rect y="22" width="29" height="28" {{ if eq . 2 }}class="signal"{{ end }}/>
+    <path d="M0 55v8h29v-8" fill="none"/>
+  </g>
+  {{- end }}
+  <path d="M14 72v8h116v-8m-62 8 4 6 4-6"/>
+{{- else if in (slice "interface.jpg" "cli-agent-dx.svg") $name }}
+  <path d="m21 25 93-9 9 4v61L30 91l-9-5Z" fill="currentColor"/>
+  <path d="m21 25 93-9v60l-93 10Z"/>
+  <path d="m21 36 93-9M28 30h1m4-.5h1m4-.5h1"/>
+  <path d="m53 47-14 12 14 8m30-23 14 8-14 12" stroke-width="3" fill="none"/>
+  <path d="m74 40-12 30" class="signal" stroke-width="4"/>
+{{- end -}}

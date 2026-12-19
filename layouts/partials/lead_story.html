@@ -1,0 +1,20 @@
+<article class="lead-story">
+  <div class="lead-copy">
+    <h1><a class="entry-title-link" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }}<span class="entry-draft">草稿</span>{{ end }}</h1>
+    <p>{{ or .Description (.Summary | plainify | htmlUnescape | truncate 100) }}</p>
+    <div class="lead-links">
+      <a href="{{ .RelPermalink }}" class="read-link">阅读全文
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+      </a>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+      {{- if .Param "ShowReadingTime" }}<span>{{ i18n "read_time" .ReadingTime }}</span>{{ end }}
+    </div>
+  </div>
+  {{- with resources.Get "art/field-notes.png" }}
+    {{- $small := .Resize "640x webp q86" }}
+    {{- $large := .Resize "1200x webp q88" }}
+    <img class="journal-art" src="{{ $small.RelPermalink }}" srcset="{{ $small.RelPermalink }} 640w, {{ $large.RelPermalink }} 1200w"
+      sizes="(max-width: 760px) 85vw, (max-width: 1200px) 50vw, 580px" width="{{ .Width }}" height="{{ .Height }}"
+      alt="宇航员坐在山巅用笔记本写代码，远处卫星绕过一轮红日" fetchpriority="high">
+  {{- end }}
+</article>

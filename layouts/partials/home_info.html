@@ -1,47 +1,17 @@
-{{- with site.Params.homeInfoParams }}
-<section class="home-intro" aria-labelledby="home-title">
-  <div class="home-intro-copy">
-    <h1 id="home-title">
-      {{- $lines := split .Title "，" -}}
-      {{- range $index, $line := $lines -}}
-      <span class="home-title-line">{{ $line | markdownify }}{{ if lt $index (sub (len $lines) 1) }}，{{ end }}</span>
-      {{- end -}}
-    </h1>
-    <p>{{ .Content | markdownify }}</p>
+<aside class="author-note" aria-label="作者">
+  {{- with resources.Get "images/profile.jpg" }}
+  <img src="{{ (.Fill "144x144 center webp q82").RelPermalink }}" width="68" height="68" alt="" loading="lazy">
+  {{- end }}
+  <div>
+    <h2>{{ site.Params.author }}</h2>
+    <p>{{ site.Params.homeInfoParams.Content | markdownify }}</p>
     <div class="home-links">
-      {{- with site.GetPage "/about" }}
-      <a href="{{ .RelPermalink }}">关于我 <span aria-hidden="true">↗</span></a>
-      {{- end }}
+      {{- with site.GetPage "/about" }}<a href="{{ .RelPermalink }}">关于我 ↗</a>{{ end }}
       {{- range site.Params.socialIcons }}
-      {{- $label := .title | default (.name | title) }}
-      {{- if eq .name "github" }}{{ $label = "GitHub" }}{{ end }}
-      {{- if eq .name "rss" }}{{ $label = "RSS" }}{{ end }}
-      <a href="{{ trim .url " " | safeURL }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener noreferrer me"{{ end }}>
-        <span class="home-link-icon" aria-hidden="true">{{ partial "svg.html" . }}</span>
-        <span>{{ $label }}</span>
+      <a href="{{ .url | safeURL }}"{{ if hasPrefix .url "https://" }} rel="me noopener" target="_blank"{{ end }}>
+        {{ partial "svg.html" . }}{{ if eq .name "github" }}GitHub{{ else }}{{ .name | upper }}{{ end }}
       </a>
       {{- end }}
     </div>
   </div>
-  <div class="home-portrait">
-    {{- /* Shown at 196px; a 2x webp replaces the 1024px original. */}}
-    {{- $portrait := "/images/profile.jpg" | relURL }}
-    {{- with resources.Get "images/profile.jpg" }}{{ $portrait = (.Fill "392x392 center webp q82").RelPermalink }}{{ end }}
-    <img src="{{ $portrait }}" alt="fancive 的宇航员头像" width="196" height="196" decoding="async">
-  </div>
-</section>
-{{- $topics := slice
-  (dict "path" "/tags/ai-agent" "label" "AI Agent" "tone" "agent")
-  (dict "path" "/categories/Go语言" "label" "Go" "tone" "go")
-  (dict "path" "/categories/AIOps" "label" "AIOps" "tone" "aiops")
-  (dict "path" "/categories/个人思考" "label" "随笔" "tone" "notes")
-}}
-<nav class="home-topics" aria-label="文章主题">
-  <span class="home-topics-label">按主题阅读</span>
-  {{- range $topic := $topics }}
-  {{- with site.GetPage $topic.path }}
-  <a href="{{ .RelPermalink }}" data-topic="{{ $topic.tone }}">{{ $topic.label }}</a>
-  {{- end }}
-  {{- end }}
-</nav>
-{{- end -}}
+</aside>

@@ -4,8 +4,8 @@
   <h1>找不到这个页面</h1>
   <p>链接可能已经失效。记得标题里的词，可以试试搜索。只记得大概时间，可以按年份翻归档。</p>
   <nav class="home-topics" aria-label="继续浏览">
-    {{- with site.GetPage "/search" }}<a href="{{ .RelPermalink }}" data-topic="agent">搜索文章</a>{{ end }}
-    {{- with site.GetPage "/archives" }}<a href="{{ .RelPermalink }}" data-topic="go">按年份查找</a>{{ end }}
+    {{- with site.GetPage "/search" }}<a href="{{ .RelPermalink }}">搜索文章</a>{{ end }}
+    {{- with site.GetPage "/archives" }}<a href="{{ .RelPermalink }}">按年份查找</a>{{ end }}
     <a href="{{ site.Home.RelPermalink }}">返回首页</a>
   </nav>
 </section>

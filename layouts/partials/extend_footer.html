@@ -1,5 +1,42 @@
 {{- if eq .Kind "page" }}
 <script>
+  const outline = document.querySelector(".toc details");
+  if (outline) {
+    const wide = window.matchMedia("(min-width: 1100px)");
+    const initial = outline.open;
+    const panel = outline.querySelector(".inner");
+    const links = Array.from(outline.querySelectorAll('a[href^="#"]'));
+    const sections = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+    const updateOutline = () => {
+      outline.open = wide.matches || initial;
+    };
+    updateOutline();
+    wide.addEventListener("change", updateOutline);
+    const markSection = () => {
+      if (!outline.open) return;
+      let current = null;
+      for (let i = 0; i < sections.length; i++) {
+        if (!sections[i]) continue;
+        if (sections[i].getBoundingClientRect().top > 100) break;
+        current = links[i];
+      }
+      const previous = outline.querySelector("[aria-current]");
+      if (previous === current) return;
+      previous?.removeAttribute("aria-current");
+      current?.setAttribute("aria-current", "location");
+      // Keep the active link visible without moving the article.
+      if (wide.matches && current && panel.scrollHeight > panel.clientHeight) {
+        const bounds = panel.getBoundingClientRect();
+        const link = current.getBoundingClientRect();
+        if (link.top < bounds.top || link.bottom > bounds.bottom) {
+          panel.scrollTop += link.top - bounds.top - bounds.height / 3;
+        }
+      }
+    };
+    outline.addEventListener("toggle", markSection);
+    window.addEventListener("scroll", markSection, { passive: true });
+  }
+
   // Only overflowing tables need a tab stop for horizontal keyboard scrolling.
   const tables = document.querySelectorAll(".post-content table");
   if (tables.length && window.ResizeObserver) {
@@ -13,3 +50,14 @@
   }
 </script>
 {{- end }}
+<script>
+  document.addEventListener("keydown", event => {
+    if (event.key !== "/" || event.defaultPrevented || event.isComposing ||
+        event.altKey || event.ctrlKey || event.metaKey || event.target.isContentEditable ||
+        event.target.closest("input, textarea, select")) return;
+    event.preventDefault();
+    const input = document.getElementById("searchInput");
+    if (input) input.focus();
+    else document.querySelector(".search-link")?.click();
+  });
+</script>

@@ -10,14 +10,12 @@
 </header>
 
 {{- if $isCategories }}
-{{- /* Same tones as the home topic chips; unlisted categories stay neutral. */}}
-{{- $tones := dict "Go语言" "teal" "AIOps" "blue" "个人思考" "rose" "软件架构" "accent" "方法论" "feature" }}
 <ul class="term-cards">
     {{- range $terms }}
     {{- $count := .Count }}
     {{- with .Page }}
     <li>
-        <a class="term-card" href="{{ .RelPermalink }}" data-tone="{{ index $tones .Title | default "neutral" }}">
+        <a class="term-card" href="{{ .RelPermalink }}">
             <span class="term-card-head">
                 <span class="term-card-name">{{ .LinkTitle }}</span>
                 <span class="term-card-count">{{ $count }} 篇</span>

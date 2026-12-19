@@ -26,6 +26,10 @@ hugo new posts/my-first-post.md
 
 首页精选由 [config.toml](config.toml) 的 `params.featuredPost` 指定。首页会在分页前置顶，归档仍按发布时间排列。文章底部按第一个分类推荐，已出现在相邻导航中的文章会被跳过。
 
+首页主图来自 `assets/art/field-notes.png`，Hugo 会生成两种尺寸的 WebP。文章列表优先使用 [entry_art.html](layouts/partials/entry_art.html) 中的线稿，未匹配时自动显示文章封面。正文和分享卡片沿用原封面配置。
+
+按 `/` 进入搜索，输入时保留斜杠。宽度达到 1100px 时，长文目录会在右侧跟随阅读位置，窄屏沿用正文上方的折叠目录。
+
 ## 发布前检查
 
 ```sh

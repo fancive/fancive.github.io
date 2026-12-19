@@ -1,0 +1,15 @@
+<nav class="home-topics" aria-label="按主题阅读">
+  {{- with site.GetPage "/posts" }}
+  <a href="{{ .RelPermalink }}"{{ if or $.IsHome (eq .RelPermalink $.RelPermalink) }} aria-current="location"{{ end }}>全部</a>
+  {{- end }}
+  {{- range slice
+    (dict "path" "/tags/ai-agent" "label" "AI Agent")
+    (dict "path" "/categories/Go语言" "label" "Go")
+    (dict "path" "/categories/AIOps" "label" "AIOps")
+    (dict "path" "/categories/个人思考" "label" "随笔") }}
+    {{- $label := .label }}
+    {{- with site.GetPage .path }}
+    <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $.RelPermalink }} aria-current="page"{{ end }}>{{ $label }}</a>
+    {{- end }}
+  {{- end }}
+</nav>

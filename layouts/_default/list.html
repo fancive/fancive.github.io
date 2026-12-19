@@ -66,32 +66,24 @@
 {{- end }}
 {{- $paginator := .Paginate $pages }}
 
-{{- if and .IsHome site.Params.homeInfoParams (eq $paginator.PageNumber 1) }}
-{{- partial "home_info.html" . }}
-{{- end }}
-
 {{- if and .IsHome (eq $paginator.PageNumber 1) $featured }}
-<section class="featured-section" aria-labelledby="featured-title">
-  <div class="featured-heading">
-    <h2 id="featured-title">精选文章</h2>
-    <span>从这里开始</span>
-  </div>
-  {{- partial "post_entry.html" (dict "page" $featured "featured" true) }}
-</section>
+  {{- partial "lead_story.html" $featured }}
 {{- end }}
 
-{{- if .IsHome }}
 <div class="feed-heading">
-  {{ if eq $paginator.PageNumber 1 }}<h2>最近文章</h2>{{ else }}<h1>文章 · 第 {{ $paginator.PageNumber }} 页</h1>{{ end }}
-  <span>{{ len $pages }} 篇记录</span>
+  {{- if .IsHome }}
+    {{- if eq $paginator.PageNumber 1 }}<h2>最近文章</h2>{{ else }}<h1>文章 · 第 {{ $paginator.PageNumber }} 页</h1>{{ end }}
+  {{- else }}
+    <span>{{ len $pages }} 篇文章</span>
+  {{- end }}
+  {{- partial "topics.html" . }}
 </div>
-{{- end }}
 
 <div class="post-feed">
   {{- range $page := $paginator.Pages }}
     {{- $isFeatured := and $.IsHome (eq $paginator.PageNumber 1) $featured (eq $page.RelPermalink $featured.RelPermalink) }}
     {{- if not $isFeatured }}
-    {{- partial "post_entry.html" (dict "page" $page "featured" false "term" $.Data.Term) }}
+    {{- partial "post_entry.html" $page }}
     {{- end }}
   {{- end }}
 </div>
@@ -115,5 +107,8 @@
 </footer>
 {{- end }}
 
+{{- if and .IsHome site.Params.homeInfoParams }}
+  {{- partial "home_info.html" . }}
+{{- end }}
 {{- end }}
 {{- end -}}
